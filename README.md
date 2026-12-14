@@ -1,5 +1,7 @@
 # KapiPasta - Testy jednostkowe 🧪🦫
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Testy jednostkowe na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-testy-jednostkowe/)
+
 Aplikacja do nauki **testów jednostkowych** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04**. Kurs dotyczy testowania **aplikacji konsolowych**. Na stronie głównej wybierasz język (osobny kurs i osobny postęp dla każdego):
 
 | kurs | biblioteki testowe | wygląd IDE | stan |
