@@ -240,6 +240,8 @@ Teksty: `T('polski', 'English')` albo krótko `'«polski|English»'`. Kod w `` c
 
 ## Silnik C# – KapiSharp + KapiMSTest
 
+Silniki pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+
 Kod C# uruchamia się w przeglądarce (bez serwera i bez .NET) – interpreterem **KapiSharp** z KapiPasta-CS, rozszerzonym o emulację MSTest (`js/engines/cs/mstest.js`). Ten sam kod sprawdza treść w `tools/build.js`.
 
 - **Rozwiązanie z dwóch projektów:** pliki z `using Microsoft.VisualStudio.TestTools.UnitTesting` / `[TestClass]` to projekt testów, reszta – aplikacja. Projekt testów widzi tylko typy `public` (CS0122) i tylko po `using` przestrzeni nazw aplikacji albo z przestrzeni zagnieżdżonej (CS0246); `using` nieistniejącej przestrzeni to CS0246/CS0234. `Program.cs` (instrukcje najwyższego poziomu) kompiluje się, ale podczas testów się nie wykonuje.
