@@ -1,17 +1,17 @@
-# KapiPasta - Testy jednostkowe 🧪🦫
+# CappyPasta - Testy jednostkowe 🧪🦫
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Testy jednostkowe na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-testy-jednostkowe/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Testy jednostkowe na CappySoft.pl](https://cappysoft.pl/2026/11/29/kapipasta-testy-jednostkowe/)
 
 Aplikacja do nauki **testów jednostkowych** z grywalizacją i kapibarą Kapi – pod egzamin zawodowy **INF.04**. Kurs dotyczy testowania **aplikacji konsolowych**. Na stronie głównej wybierasz język (osobny kurs i osobny postęp dla każdego):
 
 | kurs | biblioteki testowe | wygląd IDE | stan |
 |---|---|---|---|
 | **Python** | `unittest` + `pytest` (prawdziwe, przez Pyodide) | PyCharm | ✅ 15 działów, 45 lekcji, 690 zadań |
-| **C#** | MSTest (emulacja na interpreterze KapiSharp, w przeglądarce) | Visual Studio | ✅ 15 działów, 45 lekcji, 690 zadań |
-| **Java** | JUnit 5 / Jupiter (emulacja na interpreterze KapiJava, w przeglądarce; zgodność sprawdzana prawdziwym javac + JVM) | IntelliJ IDEA | ✅ 15 działów, 45 lekcji, 690 zadań |
-| **C++** | do wyboru: Microsoft CppUnitTest albo GoogleTest (emulacja na interpreterze KapiC++, w przeglądarce; zgodność sprawdzana prawdziwym g++) | Visual Studio | ✅ 15 działów, 46 lekcji, 690 zadań (w obu wariantach) |
+| **C#** | MSTest (emulacja na interpreterze CappySharp, w przeglądarce) | Visual Studio | ✅ 15 działów, 45 lekcji, 690 zadań |
+| **Java** | JUnit 5 / Jupiter (emulacja na interpreterze CappyJava, w przeglądarce; zgodność sprawdzana prawdziwym javac + JVM) | IntelliJ IDEA | ✅ 15 działów, 45 lekcji, 690 zadań |
+| **C++** | do wyboru: Microsoft CppUnitTest albo GoogleTest (emulacja na interpreterze CappyC++, w przeglądarce; zgodność sprawdzana prawdziwym g++) | Visual Studio | ✅ 15 działów, 46 lekcji, 690 zadań (w obu wariantach) |
 
-Siostrzane aplikacje: **KapiPasta - Python**, **KapiPasta - C#**, **KapiPasta - Django**, **KapiPasta - React** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
+Siostrzane aplikacje: **CappyPasta - Python**, **CappyPasta - C#**, **CappyPasta - Django**, **CappyPasta - React** (ta sama kapibara, ten sam system XP, odznak, ocen i panelu nauczyciela).
 
 To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce. Wystarczy GitHub Pages.
 
@@ -128,11 +128,11 @@ js/
   check.js                  ← sprawdzanie zadań (w tym mutacyjne) – TEN SAM plik używa tools/build.js
   engine.js                 ← silniki języków w przeglądarce (Python: Pyodide w Web Workerze; tryb ?kt=local)
   engines/cs.js             ← silnik C# w przeglądarce (ENG.cs → CS.mstest / CS.script)
-  engines/cs/*.js           ← KapiSharp (lexer, parser, runtime, builtins, check – z KapiPasta-CS) + mstest.js (emulacja MSTest)
+  engines/cs/*.js           ← CappySharp (lexer, parser, runtime, builtins, check – z CappyPasta-CS) + mstest.js (emulacja MSTest)
   engines/java.js           ← silnik Javy w przeglądarce (ENG.java → CS.junit / CS.jscript)
-  engines/java/*.js         ← KapiJava: jtrans.js (Java → drzewo KapiSharp), jruntime.js (biblioteka standardowa Javy), junit.js (emulacja JUnit 5)
+  engines/java/*.js         ← CappyJava: jtrans.js (Java → drzewo CappySharp), jruntime.js (biblioteka standardowa Javy), junit.js (emulacja JUnit 5)
   engines/cpp.js            ← silnik C++ w przeglądarce (ENG.cpp → CS.cpptest / CS.cppscript)
-  engines/cpp/*.js          ← KapiC++: ctrans.js (preprocesor, struktura), cemit.js + cproject.js (C++ → KapiSharp), cruntime.js + cstd.js (semantyka i biblioteka C++), cpptest.js (CppUnitTest i GoogleTest, komunikaty MSVC)
+  engines/cpp/*.js          ← CappyC++: ctrans.js (preprocesor, struktura), cemit.js + cproject.js (C++ → CappySharp), cruntime.js + cstd.js (semantyka i biblioteka C++), cpptest.js (CppUnitTest i GoogleTest, komunikaty MSVC)
   teacher.js                ← panel nauczyciela (osobna tabela dla każdego kursu)
   i18n.js                   ← teksty interfejsu PL/EN, klimaty (WORDS), odznaki (BADGES)
   scenes.js                 ← kapibara Kapi i animowane sceny przykładów
@@ -153,13 +153,13 @@ content/
 tools/
   build.js                  ← sprawdza CAŁY kurs (PL i EN) prawdziwymi testami i zapisuje js/data/*.js
   pyserver.py               ← silnik Pythona dla build.js (protokół JSON-lines)
-  cs.js                     ← ładuje KapiSharp + KapiMSTest w Node (te same pliki co w przeglądarce)
-  java.js                   ← ładuje KapiJava + KapiJUnit w Node
-  cpp.js                    ← ładuje KapiC++ w Node
+  cs.js                     ← ładuje CappySharp + CappyMSTest w Node (te same pliki co w przeglądarce)
+  java.js                   ← ładuje CappyJava + CappyJUnit w Node
+  cpp.js                    ← ładuje CappyC++ w Node
   cppcheck.js, cppcheck/    ← porównanie z prawdziwym g++ (-std=c++14 -D_GLIBCXX_ASSERTIONS) i małe nagłówki zgodne z CppUnitTest / GoogleTest
   javacheck.js, junit-shim/ ← porównanie z prawdziwą Javą: javac + JVM w jednym procesie (KapiServer) i mały runner zgodny z JUnit 5 (KapiRunner)
   devserver.py              ← serwer deweloperski: pliki + /kt/<funkcja> (tryb ?kt=local bez Pyodide)
-  bundle.js                 ← wersja jednoplikowa: dist/kapipasta-testy.html
+  bundle.js                 ← wersja jednoplikowa: dist/cappypasta-testy.html
 .github/workflows/verify.yml← CI: sprawdzenie kursu i aktualności js/data przy każdym pushu
 ```
 
@@ -178,7 +178,7 @@ python3 tools/devserver.py 8765  # → http://localhost:8765/?kt=local
 ## Publikacja na GitHub Pages
 
 1. *Settings → Pages → Deploy from a branch → `main` / `(root)`*.
-2. Po minucie strona jest pod `https://<użytkownik>.github.io/KapiPasta-Testy-Jednostkowe/`.
+2. Po minucie strona jest pod `https://<użytkownik>.github.io/CappyPasta-Testy-Jednostkowe/`.
 
 ## Edycja treści (lekcje i zadania)
 
@@ -238,32 +238,32 @@ Teksty: `T('polski', 'English')` albo krótko `'«polski|English»'`. Kod w `` c
 2. Ten sam silnik dla `tools/build.js` (wpis w `ENGINES`).
 3. Treść w `content/<kurs>/` (pomocnicze funkcje plików testów jak `UT`/`PT` w `00_helpers.js`). Kurs pojawia się w aplikacji, gdy ma treść.
 
-## Silnik C# – KapiSharp + KapiMSTest
+## Silnik C# – CappySharp + CappyMSTest
 
-Silniki pochodzą ze wspólnego modułu **KapiCode**; wersję i skróty plików zapisuje `kapicode.json`. Poprawki wprowadzaj w KapiCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiCode).
+Silniki pochodzą ze wspólnego modułu **CappyCode**; wersję i skróty plików zapisuje `cappycode.json`. Poprawki wprowadzaj w CappyCode, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze CappyCode).
 
-Kod C# uruchamia się w przeglądarce (bez serwera i bez .NET) – interpreterem **KapiSharp** z KapiPasta-CS, rozszerzonym o emulację MSTest (`js/engines/cs/mstest.js`). Ten sam kod sprawdza treść w `tools/build.js`.
+Kod C# uruchamia się w przeglądarce (bez serwera i bez .NET) – interpreterem **CappySharp** z CappyPasta-CS, rozszerzonym o emulację MSTest (`js/engines/cs/mstest.js`). Ten sam kod sprawdza treść w `tools/build.js`.
 
 - **Rozwiązanie z dwóch projektów:** pliki z `using Microsoft.VisualStudio.TestTools.UnitTesting` / `[TestClass]` to projekt testów, reszta – aplikacja. Projekt testów widzi tylko typy `public` (CS0122) i tylko po `using` przestrzeni nazw aplikacji albo z przestrzeni zagnieżdżonej (CS0246); `using` nieistniejącej przestrzeni to CS0246/CS0234. `Program.cs` (instrukcje najwyższego poziomu) kompiluje się, ale podczas testów się nie wykonuje.
 - **Atrybuty:** `[TestClass]`, `[TestMethod]`, `[DataTestMethod]`, `[DataRow(…, DisplayName = …)]`, `[DynamicData(nameof(…))]` (właściwość lub metoda statyczna), `[TestInitialize]`, `[TestCleanup]`, `[ClassInitialize]` (z `TestContext`), `[ClassCleanup]`, `[ExpectedException(typeof(T), AllowDerivedTypes)]`, `[Ignore]`. Nowy obiekt klasy testów dla każdego testu. Klasa niepubliczna, metoda niepubliczna/statyczna/z parametrami bez danych – test nie jest wykrywany (ostrzeżenie UTA001/UTA007).
 - **Asercje:** `Assert.AreEqual`/`AreNotEqual` (z deltą, `ignoreCase`, komunikatem i formatem), `AreSame`, `IsTrue`/`IsFalse`, `IsNull`/`IsNotNull`, `IsInstanceOfType`, `Fail`, `Inconclusive`, `ThrowsException`/`ThrowsExactly`/`Throws` (zwracają wyjątek), `CollectionAssert.*` (`AreEqual`, `AreEquivalent`, `Contains`, `DoesNotContain`, `AllItemsAreUnique`, `AllItemsAreNotNull`, `IsSubsetOf`…), `StringAssert.Contains/StartsWith/EndsWith`. Komunikaty jak w Eksploratorze testów (`Assert.AreEqual failed. Expected:<5>. Actual:<4>.`). Asercje rzucają `AssertFailedException` – `catch (Exception)` w teście ją połknie, tak jak w .NET.
 - **Wyniki:** test zaliczony, niezaliczony (asercja), błąd (wyjątek – „Test method … threw exception”), pominięty (`[Ignore]`, `Inconclusive`); plik i linia błędu.
-- **Dopisane do KapiSharp:** atrybuty w drzewie składni, pliki i przestrzenie nazw w węzłach, `params` w konstruktorach, `DateTime` bez stref czasowych (ten sam wynik na każdym komputerze) z operatorami `<`, `==`, `-`, `AddMonths`/`AddYears` przycinające dzień jak w .NET, `Parse`/`TryParse`/`IsLeapYear`/`DaysInMonth`, `Math.Round` dla `double` liczony jak w .NET.
+- **Dopisane do CappySharp:** atrybuty w drzewie składni, pliki i przestrzenie nazw w węzłach, `params` w konstruktorach, `DateTime` bez stref czasowych (ten sam wynik na każdym komputerze) z operatorami `<`, `==`, `-`, `AddMonths`/`AddYears` przycinające dzień jak w .NET, `Parse`/`TryParse`/`IsLeapYear`/`DaysInMonth`, `Math.Round` dla `double` liczony jak w .NET.
 - **Ograniczenia:** liczby i daty formatowane są jak w kulturze niezmiennej (kropka dziesiętna); algorytm `Random(seed)` nie jest identyczny z .NET (kurs nie opiera się na konkretnych wylosowanych liczbach); brak `async`, refleksji i bibliotek NuGet (np. Moq – kurs uczy ręcznych zastępników).
 
-## Silnik Javy – KapiJava + KapiJUnit
+## Silnik Javy – CappyJava + CappyJUnit
 
-Kod Javy też działa w przeglądarce bez serwera. **KapiJava** tłumaczy tokeny Javy na drzewo składni KapiSharp (`js/engines/java/jtrans.js`: `package`/`import`, adnotacje, `extends`/`implements`, pętla `for (T x : …)`, lambdy `->`, varargs, `System.out`…) i uruchamia je w trybie Javy (`jruntime.js`): semantyka i biblioteka standardowa Javy – formatowanie liczb (`5.0`, `1.0E7`), `String`/`StringBuilder`, `ArrayList`/`HashMap` (kolejność jak w JDK)/`TreeMap`/`HashSet`/`List.of` (niezmienne), `Arrays`, `Collections`, `Math`, `Integer.parseInt`, `String.format`/`printf`, `Scanner(System.in)`, `java.util.Random` z identycznym algorytmem, `LocalDate`/`Period`/`DayOfWeek`, wyjątki Javy z komunikatami JDK (także „Cannot invoke … because … is null”) i ślad stosu, `switch` z fall-through, metody wirtualne bez `override`, dostęp pakietowy. Błędy kompilacji mają format javac (`Plik.java:12: error: ';' expected`).
+Kod Javy też działa w przeglądarce bez serwera. **CappyJava** tłumaczy tokeny Javy na drzewo składni CappySharp (`js/engines/java/jtrans.js`: `package`/`import`, adnotacje, `extends`/`implements`, pętla `for (T x : …)`, lambdy `->`, varargs, `System.out`…) i uruchamia je w trybie Javy (`jruntime.js`): semantyka i biblioteka standardowa Javy – formatowanie liczb (`5.0`, `1.0E7`), `String`/`StringBuilder`, `ArrayList`/`HashMap` (kolejność jak w JDK)/`TreeMap`/`HashSet`/`List.of` (niezmienne), `Arrays`, `Collections`, `Math`, `Integer.parseInt`, `String.format`/`printf`, `Scanner(System.in)`, `java.util.Random` z identycznym algorytmem, `LocalDate`/`Period`/`DayOfWeek`, wyjątki Javy z komunikatami JDK (także „Cannot invoke … because … is null”) i ślad stosu, `switch` z fall-through, metody wirtualne bez `override`, dostęp pakietowy. Błędy kompilacji mają format javac (`Plik.java:12: error: ';' expected`).
 
-**KapiJUnit** (`junit.js`) emuluje JUnit 5: `@Test`, `@BeforeEach`/`@AfterEach`/`@BeforeAll`/`@AfterAll`, `@DisplayName`, `@Disabled`, `@ParameterizedTest` z `@ValueSource`/`@CsvSource`/`@MethodSource`, `Assertions.*` (`assertEquals` z deltą i komunikatem, `assertArrayEquals`, `assertIterableEquals`, `assertThrows` – zwraca wyjątek, `assertAll`…) z komunikatami jak w JUnit / IntelliJ.
+**CappyJUnit** (`junit.js`) emuluje JUnit 5: `@Test`, `@BeforeEach`/`@AfterEach`/`@BeforeAll`/`@AfterAll`, `@DisplayName`, `@Disabled`, `@ParameterizedTest` z `@ValueSource`/`@CsvSource`/`@MethodSource`, `Assertions.*` (`assertEquals` z deltą i komunikatem, `assertArrayEquals`, `assertIterableEquals`, `assertThrows` – zwraca wyjątek, `assertAll`…) z komunikatami jak w JUnit / IntelliJ.
 
 **Zgodność z prawdziwą Javą:** `node tools/build.js --only=java --javac` (wymaga JDK 17+) uruchamia każdy program, test, mutanta i poprawkę z kursu także prawdziwym `javac` + JVM i porównuje wyjścia, wyjątki, statusy testów i komunikaty. Cały kurs przechodzi bez różnic.
 
 **Ograniczenia:** brak klas anonimowych, rekordów, `switch` ze strzałkami, referencji do metod (`Integer::sum`), wielokrotnego `catch (A | B e)`, strumieni poza prostymi `filter`/`map`/`sum`; porównanie napisów przez `==` działa jak `equals` (kurs tego nie testuje).
 
-## Silnik C++ – KapiC++
+## Silnik C++ – CappyC++
 
-Kod C++ też działa w przeglądarce bez serwera i bez kompilatora. **KapiC++** przetwarza pliki jak projekt Visual Studio: preprocesor (`#include` plików projektu i nagłówków standardowych, `#pragma once`, `#define` stałych bez parametrów), potem tłumaczy klasy, funkcje i testy na drzewo składni KapiSharp i uruchamia je w trybie C++ (`cruntime.js`, `cstd.js`):
+Kod C++ też działa w przeglądarce bez serwera i bez kompilatora. **CappyC++** przetwarza pliki jak projekt Visual Studio: preprocesor (`#include` plików projektu i nagłówków standardowych, `#pragma once`, `#define` stałych bez parametrów), potem tłumaczy klasy, funkcje i testy na drzewo składni CappySharp i uruchamia je w trybie C++ (`cruntime.js`, `cstd.js`):
 
 - **Semantyka C++:** wartości (kopiowanie obiektów i kontenerów przy przypisaniu, przekazywaniu i zwracaniu, „ucinanie” do klasy bazowej), referencje `T&` i `const T&` (także pola-referencje i `T& x = y`), metody wirtualne i klasy abstrakcyjne, `const` (C3490/C3892), zmienne lokalne `static`, dzielenie całkowite i przepełnienie `int`, `char` jako liczba, niezainicjalizowane zmienne (C4700), dzielenie przez zero i indeks poza zakresem w Debug jako awaria programu (jak w Visual Studio).
 - **Biblioteka standardowa:** `iostream` (`cout`/`cin` z formatowaniem `double` jak w MSVC, `setprecision`, `fixed`), `string`, `vector`, `map`, `set`, `pair`, `tuple`, `<algorithm>`, `<numeric>`, `<cmath>`, `<cctype>`, `sstream`, wyjątki `std::` z `what()`, `std::mt19937` (ten sam ciąg co w każdym kompilatorze), `uniform_int_distribution`, `random_device`, `stoi`/`to_string`/`to_wstring`.
@@ -301,7 +301,7 @@ Pełna ochrona wymaga serwera (sprawdzanie przez API, podpisany postęp, konta) 
 ## Jeden plik
 
 ```bash
-node tools/build.js && node tools/bundle.js   # → dist/kapipasta-testy.html
+node tools/build.js && node tools/bundle.js   # → dist/cappypasta-testy.html
 ```
 
 ## Licencja

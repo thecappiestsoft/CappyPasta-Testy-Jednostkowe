@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Build & verify KapiPasta - Testy jednostkowe.
+/* Build & verify CappyPasta - Testy jednostkowe.
    Każdy kurs (język) ma treść w content/<język>/*.js (PL + EN w jednym pliku: T('polski', 'English') albo «polski|English»).
    Build URUCHAMIA każdy przykład, quiz, lukę, błąd i rozwiązanie prawdziwymi testami (Python: unittest / pytest
    przez python/kapitest.py – ten sam kod co w przeglądarce) i zapisuje js/data/course.js (zaplombowane odpowiedzi)

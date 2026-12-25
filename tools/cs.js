@@ -1,4 +1,4 @@
-// Ładuje KapiSharp + KapiMSTest w Node (te same pliki co w przeglądarce).
+// Ładuje CappySharp + CappyMSTest w Node (te same pliki co w przeglądarce).
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.join(__dirname, '..', 'js', 'engines', 'cs');
 const FILES = ['lexer.js', 'parser.js', 'runtime.js', 'builtins.js', 'check.js', 'mstest.js'];

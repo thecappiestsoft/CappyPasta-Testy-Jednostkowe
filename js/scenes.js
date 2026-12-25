@@ -7,7 +7,7 @@ const HATS = {
   // cleric: golden halo
   cleric: '<ellipse cx="96" cy="14" rx="20" ry="5.5" fill="none" stroke="#f2c14e" stroke-width="3.2"/><ellipse cx="96" cy="14" rx="20" ry="5.5" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".8"/>'
 };
-// klimaty KapiPasta - Django
+// klimaty CappyPasta - Django
 HATS.informatyk = '<path d="M82 25 Q97 13 114 31" stroke="#2b2f36" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
 HATS.lekarz = '<path d="M76 34 Q94 10 113 30 L111 35 Q94 24 78 38 Z" fill="#ffffff" stroke="#b0bec5" stroke-width="1.2"/><rect x="91" y="24.9" width="6" height="2.2" fill="#e5534b"/><rect x="92.9" y="23" width="2.2" height="6" fill="#e5534b"/>';
 HATS.sprzedawca = '<path d="M76 34 Q95 8 114 31 Z" fill="#e5534b"/><path d="M108 30 Q126 28 131 35 Q118 35 106 33 Z" fill="#a62a24"/><circle cx="95" cy="19" r="2.6" fill="#a62a24"/>';
@@ -17,7 +17,7 @@ const EXTRA = {
   sprzedawca: '<rect x="68" y="62" width="18" height="10" rx="2" fill="#fff" stroke="#e5534b" stroke-width="1.2"/><text x="70" y="69.5" font-size="5.5" font-family="Arial" font-weight="700" fill="#333">KAPI</text>',
 };
 
-// klimaty KapiPasta - Testy jednostkowe
+// klimaty CappyPasta - Testy jednostkowe
 HATS.strazak = '<path d="M74 34 Q92 4 116 30 Z" fill="#d32f2f"/><path d="M66 35 Q92 29 126 33 Q122 39 92 38 Q70 39 66 35 Z" fill="#b71c1c"/><path d="M95 9 Q98 21 96 32" stroke="#ff8a80" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="88" cy="25" r="4" fill="#ffd54f" stroke="#b8860b" stroke-width="1"/>';
 HATS.fotograf = '<path d="M77 31 Q88 13 112 22 Q121 27 113 31 Q96 26 77 34 Z" fill="#37474f"/><circle cx="97" cy="15" r="2.4" fill="#37474f"/>';
 HATS.nauczyciel = '<circle cx="95" cy="40" r="6.2" fill="rgba(200,230,255,.25)" stroke="#3e2723" stroke-width="1.9"/><path d="M101.2 40 L110 39" stroke="#3e2723" stroke-width="1.7"/><path d="M88.8 40 L82 36.5" stroke="#3e2723" stroke-width="1.7"/>';

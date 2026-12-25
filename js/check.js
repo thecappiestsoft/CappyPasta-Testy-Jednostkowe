@@ -1,4 +1,4 @@
-/* ===== KapiCheck: sprawdzanie zadań – ten sam kod w przeglądarce (js/app.js) i w tools/build.js =====
+/* ===== CappyCheck: sprawdzanie zadań – ten sam kod w przeglądarce (js/app.js) i w tools/build.js =====
    E = silnik języka: { tests(files, fw) -> {tests:[{name, cls, status, msg, file, line}], err?, file?, line?},
                         script(files, main, stdin) -> {out, err?, file?, line?} }
    Zadanie „napisz testy” (kind: 'tests') jest sprawdzane mutacyjnie: testy ucznia muszą przejść na poprawnym
