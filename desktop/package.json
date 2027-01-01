@@ -1,7 +1,7 @@
 {
   "name": "cappypasta-testy-jednostkowe",
   "productName": "CappyPasta-Testy-Jednostkowe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Testy jednostkowe pod INF.04 w Pythonie, C#, Javie i C++: okno wyników jak w IDE i sprawdzanie testów mutantami. Za darmo, bez logowania.",
   "main": "main.js",
